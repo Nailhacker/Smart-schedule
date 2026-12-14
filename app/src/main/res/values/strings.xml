@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Расписание</string>
+    <string name="widget_desc">Текущее и следующее занятие с отсчётом</string>
+</resources>
