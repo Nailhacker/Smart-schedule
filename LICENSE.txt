@@ -1,0 +1,10 @@
+Smart Schedule
+Copyright (c) 2026 Nail Rashidov. All rights reserved.
+
+This software and its source code are the property of Nail Rashidov.
+No part of it may be copied, modified, published, sold or distributed
+without the prior written permission of the author.
+
+Smart Schedule. Авторские права (c) 2026 Nail Rashidov. Все права защищены.
+Копирование, изменение, публикация, продажа и распространение приложения
+и его исходного кода без письменного разрешения автора запрещены.

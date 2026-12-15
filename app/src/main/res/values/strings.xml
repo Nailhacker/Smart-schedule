@@ -1,4 +1,5 @@
 <resources>
-    <string name="app_name">Расписание</string>
-    <string name="widget_desc">Текущее и следующее занятие с отсчётом</string>
+    <string name="app_name">Smart Schedule</string>
+    <string name="author">Nail Rashidov</string>
+    <string name="widget_desc">Текущее и следующее событие с отсчётом</string>
 </resources>

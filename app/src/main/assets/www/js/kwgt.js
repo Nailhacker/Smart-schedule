@@ -1,8 +1,9 @@
+// © 2026 Nail Rashidov. Smart Schedule. Все права защищены.
 // Снимок расписания для KWGT. Поле flat — готовые строки, upcoming — события с unix-временем для живого отсчёта.
 import * as S from './schedule.js';
 
 const brief = (e, date) => ({
-  title: e.title, start: e.start, end: e.end, room: e.room, teacher: e.teacher, category: S.CATEGORIES[e.category],
+  title: e.title, start: e.start, end: e.end, room: e.room, teacher: e.teacher, category: S.catOf(e.category).name,
   date: S.toISO(date), startEpoch: Math.floor(S.at(date, e.start) / 1000), endEpoch: Math.floor(S.at(date, e.end) / 1000),
 });
 

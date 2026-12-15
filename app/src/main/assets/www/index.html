@@ -1,9 +1,12 @@
 <!doctype html>
+<!-- © 2026 Nail Rashidov. Smart Schedule. Все права защищены. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Nail Rashidov">
+<meta name="copyright" content="© 2026 Nail Rashidov">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edf0f5">
+<meta name="theme-color" content="#eef1f6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -23,12 +26,45 @@
   <h2 id="editorTitle"></h2><input type="hidden" name="id">
   <label>Название<input name="title" required maxlength="80" autocomplete="off"></label>
   <div class="two"><label>Начало<input type="time" name="start" required></label><label>Конец<input type="time" name="end" required></label></div>
-  <label>Дата первого занятия<input type="date" name="date" required></label>
+  <div class="presets"><span>Длительность</span><button type="button" data-dur="30">30 мин</button><button type="button" data-dur="60">1 ч</button><button type="button" data-dur="90">1,5 ч</button><button type="button" data-dur="120">2 ч</button><button type="button" data-dur="480">8 ч</button></div>
+  <label>Дата первого раза<input type="date" name="date" required></label>
   <div class="two"><label>Категория<select name="category"></select></label><label>Повтор<select name="repeat"></select></label></div>
-  <div class="two"><label>Кабинет<input name="room" maxlength="30"></label><label>Преподаватель<input name="teacher" maxlength="60"></label></div>
+  <div class="two"><label>Место<input name="room" maxlength="30"></label><label>Контакт<input name="teacher" maxlength="60"></label></div>
   <label>Заметки<textarea name="notes" rows="2" maxlength="300"></textarea></label>
   <p id="formError" role="alert" hidden></p>
-  <div class="actions"><button type="button" id="delBtn" class="danger">Удалить</button><button type="button" id="cancelBtn">Отмена</button><button type="submit" class="primary">Сохранить</button></div>
+  <div class="actions"><button type="button" id="delBtn" class="danger">Удалить</button><button type="button" id="dupBtn">Копия</button><button type="button" id="cancelBtn">Отмена</button><button type="submit" class="primary">Сохранить</button></div>
+</form></dialog>
+
+<dialog id="quick"><form id="quickForm" novalidate>
+  <h2>Быстрое заполнение</h2><p class="muted">Одно время сразу для нескольких дней недели.</p>
+  <label>Название<input name="title" maxlength="80" autocomplete="off" placeholder="Например, Работа"></label>
+  <div class="field"><span class="flabel">Дни</span>
+    <div class="chips wrap" id="qDays">
+      <button type="button" class="chip" data-action="toggle" data-i="0" aria-pressed="false">Пн</button><button type="button" class="chip" data-action="toggle" data-i="1" aria-pressed="false">Вт</button>
+      <button type="button" class="chip" data-action="toggle" data-i="2" aria-pressed="false">Ср</button><button type="button" class="chip" data-action="toggle" data-i="3" aria-pressed="false">Чт</button>
+      <button type="button" class="chip" data-action="toggle" data-i="4" aria-pressed="false">Пт</button><button type="button" class="chip" data-action="toggle" data-i="5" aria-pressed="false">Сб</button>
+      <button type="button" class="chip" data-action="toggle" data-i="6" aria-pressed="false">Вс</button></div>
+    <div class="presets"><button type="button" data-action="qset" data-v="work">Будни</button><button type="button" data-action="qset" data-v="all">Все</button><button type="button" data-action="qset" data-v="off">Выходные</button><button type="button" data-action="qset" data-v="none">Сбросить</button></div></div>
+  <div class="two"><label>Начало<input type="time" name="start" required></label><label>Конец<input type="time" name="end" required></label></div>
+  <div class="presets"><span>Длительность</span><button type="button" data-dur="60">1 ч</button><button type="button" data-dur="90">1,5 ч</button><button type="button" data-dur="480">8 ч</button><button type="button" data-dur="540">9 ч</button></div>
+  <div class="two"><label>Категория<select name="category"></select></label><label>Повтор<select name="repeat"></select></label></div>
+  <label>Место<input name="room" maxlength="30"></label>
+  <p id="qError" role="alert" hidden></p>
+  <div class="actions"><button type="button" id="qCancel">Отмена</button><button type="submit" class="primary">Создать</button></div>
+</form></dialog>
+
+<dialog id="copyDlg"><form id="copyForm">
+  <h2 id="copyTitle"></h2><p class="muted">Скопировать события этого дня на:</p>
+  <div class="chips wrap" id="cDays"></div>
+  <p id="cError" role="alert" hidden></p>
+  <div class="actions"><button type="button" id="cCancel">Отмена</button><button type="submit" class="primary">Копировать</button></div>
+</form></dialog>
+
+<dialog id="presetDlg"><form id="presetForm">
+  <h2>Сохранить набор</h2><p class="muted">Если набор с таким названием уже есть, он будет обновлён.</p>
+  <label>Название<input name="name" maxlength="40" autocomplete="off"></label>
+  <p id="pError" role="alert" hidden></p>
+  <div class="actions"><button type="button" id="pCancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div>
 </form></dialog>
 
 <dialog id="confirm"><form method="dialog">

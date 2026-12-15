@@ -1,3 +1,4 @@
+// © 2026 Nail Rashidov. Smart Schedule. Все права защищены.
 package app.smartschedule
 
 import android.appwidget.AppWidgetManager
@@ -57,6 +58,15 @@ class MainActivity : AppCompatActivity() {
             Store.set(applicationContext, json)
             ScheduleWidget.refreshAll(applicationContext)
         }
+
+        @JavascriptInterface
+        fun saveWidgetConfig(json: String) { Store.setWidget(applicationContext, json) }
+
+        @JavascriptInterface
+        fun saveBackup(json: String) { Store.setBackup(applicationContext, json) }
+
+        @JavascriptInterface
+        fun getBackup(): String = Store.getBackup(applicationContext)
 
         @JavascriptInterface
         fun saveFile(name: String, text: String): Boolean = try {

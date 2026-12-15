@@ -1,3 +1,4 @@
+// © 2026 Nail Rashidov. Smart Schedule. Все права защищены.
 package app.smartschedule
 
 import org.json.JSONArray

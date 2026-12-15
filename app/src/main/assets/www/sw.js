@@ -1,3 +1,4 @@
+// © 2026 Nail Rashidov. Smart Schedule. Все права защищены.
 const CACHE = 'smart-schedule-v1';
 const ASSETS = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/schedule.js', 'js/storage.js', 'js/ui.js', 'js/kwgt.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())));
